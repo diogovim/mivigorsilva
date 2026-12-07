@@ -1,0 +1,11 @@
+(()=>{const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+const nav=$('nav'),mb=$('#mb');mb.onclick=()=>{const o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o)};
+$$('nav a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});$$('.reveal').forEach(r=>io.observe(r));
+const secs=$$('section[id]'),links=$$('nav a');
+addEventListener('scroll',()=>{const h=document.documentElement,p=scrollY/(h.scrollHeight-innerHeight);$('#prog').style.width=p*100+'%';$('#top').classList.toggle('show',scrollY>600);
+let cur='';secs.forEach(s=>{if(s.getBoundingClientRect().top<innerHeight/2)cur=s.id});links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur))},{passive:true});
+$('#top').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+$$('[data-sw]').forEach(w=>{const img=$('img',w.nextElementSibling),st=w.nextElementSibling;$$('button',w).forEach(b=>b.onclick=()=>{$$('button',w).forEach(x=>x.classList.remove('on'));b.classList.add('on');img.src=b.dataset.src;st.style.background=b.dataset.bg})});
+$$('[data-print]').forEach(b=>b.onclick=()=>print());
+document.addEventListener('keydown',e=>{if(e.key==='Escape')nav.classList.remove('open')})})();
